@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; frame-src blob:; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>全国车险经营看板｜私有</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#292620;background:#f7f4ef}
+*{box-sizing:border-box} [hidden]{display:none!important}body{margin:0}
+.hero{min-height:100svh;display:grid;place-items:center;padding:24px}
+.panel{width:min(100%,430px);background:#fff;padding:28px;border:1px solid #e9ded0;border-top:4px solid #ae633d;border-radius:16px;box-shadow:0 18px 36px #4c362b11}
+.kicker{font-weight:750;font-size:12px;letter-spacing:.13em;color:#9e5735;margin:0 0 10px}
+h1{font-size:clamp(23px,6vw,32px);line-height:1.22;margin:0 0 8px}
+p{line-height:1.65;color:#645b52}.panel label{display:block;font-size:.875rem;font-weight:650;margin-bottom:5px}
+input,button{font:inherit}input{width:100%;border:1px solid #bcae9d;border-radius:8px;padding:11px}
+button{background:#854829;color:white;border:0;border-radius:8px;padding:9px 16px;font-weight:650;cursor:pointer}
+.panel .remember-device{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}.remember-device input{width:auto;height:16px;margin:0}.remember-note{font-size:13px;margin:4px 0 0}.form-btn{margin-top:10px;width:100%}.error{font-size:13px;color:#a21a29;min-height:18px;margin:7px 0}
+.bar{height:48px;background:#f7f4ef;border-bottom:1px solid #e1d8ce;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px;font-size:12px}.bar button{padding:5px 11px}
+iframe{display:block;width:100%;height:calc(100svh - 48px);border:0;background:white}
+</style>
+<div id="entry" class="hero"><section class="panel" aria-labelledby="main-title">
+<p class="kicker">PRIVATE DASHBOARD</p><h1 id="main-title">全国车险经营看板</h1>
+<p>请输入看板密码。数据在此浏览器本地解密，不向服务器发送密码。</p>
+<form id="unlock-form"><label for="pass">看板密码</label><input id="pass" type="password" autocomplete="current-password" required>
+<label class="remember-device"><input id="remember-device" type="checkbox">记住此设备</label><p class="remember-note">仅在你自己的设备上勾选。点击「锁定并忘记」可取消。</p>
+<button id="unlock" class="form-btn" type="submit">解锁看板</button><p class="error" id="error" role="status"></p></form>
+</section></div>
+<div id="viewer" hidden><header class="bar"><span>行业车险经营 · 已解锁<span id="device-state" role="status"></span></span><button type="button" id="relock">锁定并忘记</button></header>
+<iframe id="dashboard" title="全国车险经营看板" sandbox="allow-scripts allow-downloads"></iframe></div>
+<script type="application/json" id="sealed">{"access":{"v":1,"publicKey":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqUA2S8GYAdU51YGBPPzwRmLAtcPZByNEYYuoqlPRw7BmOqvtp8eheCopVzFusWTn2XYXtUhS+3kv0pvR9PZDQNeKFnmkjXZBDPGQoSvjKIf1OAO05tufmhBtChm4Jflsw7df4XwbUCpg2XYC4+P+ZP7/Y1uyxahyWOEiYQO27WA2AZsYRNpALk3SSxgBVtLmldB+tSCvj8tdAkwPfEneybigwvf5QoECJKOrkHkoDmaViU/1qdo7qHkoCatKtGJ+ZHsYsR6SqTGiWghBa+W8tKy+qmrHjcY8NlNSUd8xPTyjSXOWI7O6jdGU4mA03lchAwaP4MEz6K13WbluvpZAGwIDAQAB","salt":"CUKUHn5yLMYZBV0R6ijn6A==","rounds":600000,"iv":"kUVKJNkXeyy6zQLT","wrappedPrivate":"uXDEanBUxaBXXZtpqr+h8lDIRJ04iwPdY+8Y7EKCmsw2O1XBoTWjstMT8/L/5hLyr17Vdbl5xJskp5rPIFIYIprtBf4g7Tx15rGUpfUgJ1zgalw44gtmbvBXg1viKRh5deqcU8kbTH0D5f+6RO/mviBbdn3QBds4kHyIAs9l7PPhCgnG1+IJ99XYoGolVKavVYjvKArPIPQnG7RxYMLAXlk3ZhB6PJ/+zz7cfxew/+JEAcapTXjyHoQBntRivkkPwTAKTsoBAWWSBjYazpZtaTJ1nvqY8UnhQdWg2GRH7pcN21d9jZA5SbFu3+M/w+AuNdTd/3UZr7td4wUx+CfzUx1N7nQ1VE20WfXq6/wicYyo0zuDcf/1SAMgp0jnzskzksHQp5j3oVny0XOda/VtIqX4NnX9TQM6dU1r5olIfwOgbTgnxnDTwJG9BzxhXZ8sjNJyOtnDraRDYmCqE66JAZN4yCYcuuCFokLEEWzkOyE/tsihYgrPN2baZoWfEf1Ano9GD6w8fj8nO1dGsi6cNo9y7nS5IXdNSoG2dIOfhKi/gDVG18zrZijRKaPl6e1UNu7fSFR4H2koknvubdapjwf8SFInYluRsDKQm1dlHvazlqri5LGjjU9TopGgUgFFspkLhBofNm7djO5hpz7V8Xpkkm8Lr2onWYf9kGzWB2rtpFzsaosQeRExJZb7IdHbWQKlVE4XvQLTBCqYzyEFqyRkL7NKbfg7c8WOmscUpCm7OAZ5+p220YaikVG9dpJ9KoK/ZCV/MM4yK9KFcz8zm3Mwnw2uP12gGd+dJS4hqKmZf5Y9nCwtiLlNofcwLa1ujJ4BY2FrjMTW+RKor14HyclgQoBqoPMM3XCUDujXbb49LHzCgg5hnrmGUQXf6OLtrmu2C9mXilngjn4MIftj+jN4BbGd0/3zqhuwSXI0qiFumNzysVSy9ua0bgj6komHa/JMeDiiuFwIZLzDufSpt89lS0apUJUXXQ/XWoF/lJVbjl255ZPS9vD1YS1OfQFsVE8WA4TX0HuI6kiGZz+BSVYeHQ8Ewt+ndO2cQM1cTTYcS4+fBxbIAyyiUOIYaBV4JWbb8oFdTUqdsBY6TOucgiZ8+vXgIePxcFOpE6SRfYZP4+Slauy3dWqMUjUWJcXMsuKWHAUCkg6nLtyb8lYSd8Z9TkG/41NPP9V/GhsJig5dS0+4iqX3Ex6Ln5DDAlY9veNUAfPhhYS4pPtNVLDv1i66ICj+udYHirBX5DPEDuczKPmE6QfTyYVSW+fpEV4gxF5nx12PdXPGKntOJYhytxlSlHibiMZSmZnrCnuJYNY53iAAozGUwb/1arO2kz8YoT20/araGvYXtnWGODhSP8eg6E9XCe+Hx5Cq33feJNAni18eDY747nGLPDTEXTo5taHV2xxiFHmAuSJDE1B7hX5u6PgZv6wG2r+lPuHU0F0zfTk6y7iEUCZ770aNfn62uJElc8L+Ljp2Dfnup1+TlCv/FuCM9lR/KRt0EC8R9nzW2TzYEdKsIcyhv8HcTyRQ7WfqaWa7/KEMHIXPMPwyFahtZbHQAvMqV3+zqQVFOxWUH9Szt2FBQZ94VoIDv1/Rp/hIZ7P84jUtNLVkx2FnD4BR3ug/uKoFsmBHibYlFwKA"},"wrappedDataKey":"Q5tbYykuxd+U6ynur/huxGG/Kl+heXbQ2Irb1AtFSn4J0rytblCIS7rXtJjH7Tp2KSt9/yRmnw4BP2r5GIp7ec20puZI7+PrY+oKEM1SL3kebKu94b1/R4dRunFn8CJVPJtQG2XcrcUqwtRp37IpF+4l1QX84vOXLpl10mMS+9fZnGo1TxKzaS6fiZ2nVm/O4tGAXxlux3ZXWaWjt0vUz7v0gwzUsQEtAvtKJDYpRgqsuyUEl6UJIFA33LOyqFqqZMDzTu4vjlgJUrBIiy7vrtZ9joE872dui6lkMbumLV2x8Rk023PW/jew3aqadDHIzoKD0oDVktxRnv8JZIlzhg==","iv":"SjfBTtyJLG0DmRQF","parts":[["./assets/prem-94abd66d0bb844934ae1-0.bin",10485760],["./assets/prem-94abd66d0bb844934ae1-1.bin",10485760],["./assets/prem-94abd66d0bb844934ae1-2.bin",5332819]]}</script>
+<script>
+"use strict";
+const E=id=>document.getElementById(id);
+const data=JSON.parse(E("sealed").textContent);
+const bytes=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0));
+const a=data.access;
+const dbName="motor-premium-device-v1", storeName="unlock", slot="device";
+// Changing the password envelope invalidates the stored key, while daily snapshots can keep using the same envelope.
+const envelopeId=a.publicKey+":"+a.wrappedPrivate;
+let u=null,pending=false,supported=typeof DecompressionStream==="function"&&!!globalThis.crypto?.subtle;
+async function cache(mode,action,value){
+ const db=await new Promise((ok,fail)=>{
+  let req;
+  try{req=indexedDB.open(dbName,1);}catch(e){fail(e);return;}
+  req.onupgradeneeded=()=>req.result.createObjectStore(storeName);
+  req.onsuccess=()=>ok(req.result);
+  req.onerror=()=>fail(req.error);
+  req.onblocked=()=>fail(new Error("storage unavailable"));
+ });
+ try{
+  return await new Promise((ok,fail)=>{
+   const tx=db.transaction(storeName,mode),s=tx.objectStore(storeName);
+   const req=action==="put"?s.put(value,slot):action==="delete"?s.delete(slot):s.get(slot);
+   tx.oncomplete=()=>ok(req.result);
+   tx.onabort=tx.onerror=()=>fail(tx.error??req.error??new Error("storage unavailable"));
+  });
+ }finally{db.close();}
+}
+function working(v){
+ pending=v;E("unlock").disabled=v;E("relock").disabled=v;
+ E("unlock-form").setAttribute("aria-busy",String(v));
+}
+async function privateFromPassword(raw){
+ const pkey=await crypto.subtle.importKey("raw",new TextEncoder().encode(raw),"PBKDF2",false,["deriveKey"]);
+ const dk=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:bytes(a.salt),iterations:a.rounds},pkey,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const priv=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(a.iv)},dk,bytes(a.wrappedPrivate));
+ return crypto.subtle.importKey("pkcs8",priv,{name:"RSA-OAEP",hash:"SHA-256"},false,["decrypt"]);
+}
+async function show(key){
+ const raw=await crypto.subtle.decrypt("RSA-OAEP",key,bytes(data.wrappedDataKey));
+ const aes=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"]);
+ const chunks=await Promise.all(data.parts.map(async ([path,length])=>{
+  const response=await fetch(new URL(path,location.href),{credentials:"same-origin",redirect:"error"});
+  if(!response.ok)throw new Error("payload load failed");
+  const raw=new Uint8Array(await response.arrayBuffer());
+  if(raw.length!==length)throw new Error("payload size");
+  return raw;
+ }));
+ const cipher=new Uint8Array(chunks.reduce((a,c)=>a+c.length,0));
+ let offset=0;for(const c of chunks){cipher.set(c,offset);offset+=c.length;}
+ const out=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(data.iv)},aes,cipher);
+ const decoded=new Response(new Blob([out]).stream().pipeThrough(new DecompressionStream("gzip")));
+ const blob=new Blob([await decoded.arrayBuffer()],{type:"text/html;charset=utf-8"});
+ u=URL.createObjectURL(blob);E("dashboard").src=u;E("entry").hidden=true;E("viewer").hidden=false;
+}
+E("unlock-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(pending)return;
+ working(true);E("error").textContent="";E("device-state").textContent="";
+ const password=E("pass").value;E("pass").value="";
+ try{
+  if(!supported)throw new Error("unsupported");
+  const key=await privateFromPassword(password);
+  await show(key);
+  if(E("remember-device").checked){
+   try{await cache("readwrite","put",{envelopeId,key});E("device-state").textContent=" · 已记住此设备";}
+   catch{E("device-state").textContent=" · 此浏览器未能记住设备";}
+  }
+ }catch(e){E("error").textContent=e.message==="unsupported"?"请用新版 Chrome 或 Safari 打开当前链接。":"密码不正确，或当前页面无法解锁。";E("pass").focus();}
+ finally{working(false);if(!E("viewer").hidden)E("relock").focus();}
+});
+E("relock").addEventListener("click",async()=>{
+ if(pending)return;
+ working(true);
+ E("dashboard").src="about:blank";
+ if(u)URL.revokeObjectURL(u);u=null;
+ E("viewer").hidden=true;E("entry").hidden=false;E("remember-device").checked=false;E("error").textContent="";
+ try{await cache("readwrite","delete");}
+ catch{E("error").textContent="无法清除浏览器中记住的设备，请清除本站点数据。";}
+ finally{working(false);E("pass").focus();}
+});
+async function restore(){
+ if(!supported)return;
+ working(true);
+ try{
+  const item=await cache("readonly","get");
+  if(!item)return;
+  if(item.envelopeId!==envelopeId){await cache("readwrite","delete");return;}
+  await show(item.key);E("device-state").textContent=" · 已记住此设备";
+ }catch{try{await cache("readwrite","delete");}catch{}}
+ finally{working(false);}
+}
+void restore();
+</script></html>
